@@ -710,7 +710,7 @@ function closeInLength(wanted: Wanted, found: Found, tolerance: number): boolean
 
 // A name as compared across services: no case, spaces or bracket marks.
 function plain(name: string): string {
-  return name.toLowerCase().replace(/[\s()（）\[\]【】]/g, "");
+  return name.toLowerCase().replace(/[\s()（）\[\]【】<>]/g, "");
 }
 
 // What a Stand-in Source is asked for: FLAC, 320k or 128k.
