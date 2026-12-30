@@ -134,6 +134,16 @@ test("matches titles alike but for case, spaces and brackets", async () => {
   expect((await stream({ id: "1", quality: "high" })).url).toBe(`http://${AUDIO}/h320.mp3`);
 });
 
+test("matches angle brackets with parentheses but keeps the version tag", async () => {
+  answer("/api/v3/song/detail", { code: 200, songs: [{ id: 1, name: "Call your name <Gv>", ar: [{ name: "澤野弘之" }], dt: 259720 }] });
+  const song = { ...qingtian, singername: "澤野弘之", duration: 259 };
+  kugou([
+    { ...song, songname: "Call your name (MODv)", "320hash": "other" },
+    { ...song, songname: "Call your name (Gv)" },
+  ], { other: { extName: "mp3", bitRate: 320000 }, h320: { extName: "mp3", bitRate: 320000 } });
+  expect((await stream({ id: "1", quality: "high" })).url).toBe(`http://${AUDIO}/h320.mp3`);
+});
+
 // A Match whose audio won't come is passed over for the next.
 test("passes over a match whose audio won't come", async () => {
   const file = { extName: "mp3", bitRate: 320000 };
